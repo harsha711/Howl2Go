@@ -103,7 +103,7 @@ jobs:
                   echo "Staging runs ghcr.io/${OWNER,,}/howl2go-backend and howl2go-frontend at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
             # The smoke check from tests/k6 needs Node and k6 on this runner, installed for this job only
             - name: Set up Node.js
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version-file: .nvmrc
             # The same download and checksum as smoke-ci.yml
