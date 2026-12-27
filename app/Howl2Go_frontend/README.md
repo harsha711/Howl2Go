@@ -225,7 +225,7 @@ npm test
 
 ## License
 
-Part of Howl2Go project - CSC-519-Project-HOWL2GO
+Part of Howl2Go project - Howl2Go
 
 ---
 

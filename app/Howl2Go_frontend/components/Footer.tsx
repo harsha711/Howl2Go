@@ -16,7 +16,7 @@ export default function Footer() {
           {/* Links */}
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO"
+              href="https://github.com/harsha711/Howl2Go"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 text-[var(--text-subtle)] hover:text-[var(--orange)] transition-colors"

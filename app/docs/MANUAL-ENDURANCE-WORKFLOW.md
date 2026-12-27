@@ -104,11 +104,11 @@ execution. Record the installed controller commit and checksums with results.
 The dedicated measurement job and installed controller were exercised during
 #273's pre-merge acceptance window:
 
-- [Healthy study](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/45698848015)
+- Healthy study
   completed the two-hour soak and verified restoration.
-- [Deliberate refusal](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/45732778034)
+- Deliberate refusal
   skipped the artifact upload and preserved the earlier export.
-- [Active cancellation](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/45732842441)
+- Active cancellation
   restored staging and blocked a second invocation during cleanup.
 
 The owner closed the temporary acceptance window and removed its execution

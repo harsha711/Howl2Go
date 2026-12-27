@@ -1,7 +1,9 @@
 # HOWL2GO: Project Status Report
 
+> **Public copy.** This was written for a private course repository, whose pull requests, issues and Actions runs aren't public. Their numbers (such as #51 or a run ID) are kept as references without links, and don't match the numbers in this repository. Commit and file links point here. [CI and release history](docs/evidence/ci-history/README.md) lists the original runs.
+
 **Team:** Harsha Vardhan Puvvadi (hpuvvad), Sailesh Sridhar (ssridh29), Adit Shah (ashah45)
-**Repository:** https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO
+**Repository:** https://github.com/harsha711/Howl2Go
 **Date:** 18 November 2026. Latest release: `v0.5.1`.
 
 ## 1. Status against the pipeline figure
@@ -30,8 +32,8 @@ As shown in the second row, a release candidate should be built, deployed to sta
 
 | Box in the figure                             | Status                                                             | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | --------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Build + scan images, release candidate        | Done                                                               | When a release branch is pushed, the lint and tests run first; a failing test stops the release before anything is built. Then the backend and frontend are packaged into container images, labelled with their commit, and scanned with Trivy. They're only stored in our image registry (GHCR) if the scan finds no critical vulnerability that has a fix (#104, #192). For v0.5.0 the scan found no critical problems ([run](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44425702893)). A part whose code didn't change reuses the image already built, so what's tested in staging is exactly what gets released |
-| Deploy to staging, Ansible + K8s              | Done                                                               | The release-branch workflow puts the scanned images on the staging copy of the app (#192). It did this by itself for v0.5.0 and v0.5.1 ([v0.5.0](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44425702893), [v0.5.1](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44437133027)). One Ansible command can also deploy a commit to staging (#51, #42)                                                                                                                                                                                                                                        |
+| Build + scan images, release candidate        | Done                                                               | When a release branch is pushed, the lint and tests run first; a failing test stops the release before anything is built. Then the backend and frontend are packaged into container images, labelled with their commit, and scanned with Trivy. They're only stored in our image registry (GHCR) if the scan finds no critical vulnerability that has a fix (#104, #192). For v0.5.0 the scan found no critical problems (run). A part whose code didn't change reuses the image already built, so what's tested in staging is exactly what gets released |
+| Deploy to staging, Ansible + K8s              | Done                                                               | The release-branch workflow puts the scanned images on the staging copy of the app (#192). It did this by itself for v0.5.0 and v0.5.1 (v0.5.0, v0.5.1). One Ansible command can also deploy a commit to staging (#51, #42)                                                                                                                                                                                                                                        |
 | Smoke + integration                           | Done                                                               | After each staging deploy, quick k6 checks log in and use the app on staging (#40), and a failure stops the release. They passed for v0.5.0 and v0.5.1, and failed as they should when we gave them a wrong password. The Ansible playbook also checks that the site, the backend and the menu data are up                                                                                                                                                                                                                                                                                                                                       |
 | Automated load testing                        | In review, run by hand                                             | Traffic profiles for normal, heavy, sudden and long-running load are merged (#73); the tool that runs and reports them is in review (#149 to #153). Six five-minute runs on VCL staging sent 18,013 requests with no failures (#232). A full-length long-running test hasn't been done                                                                                                                                                                                                                                                                                                                                                           |
 | k6 performance regression vs. stored baseline | In review, run by hand                                             | Compares a new version's speed with a saved earlier run, and refuses results that are missing or don't match (#193, #195). Comparing the same version twice gave the same result (#232), so the measurement is repeatable                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -55,7 +57,7 @@ Production keeps two copies of each part of the app, called blue and green. One 
 | Switch traffic to the new slot                   | Done   | Users are moved to the new version in one step. A test that called the app every 0.2 seconds during a switch didn't see a single error (#209)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Still healthy? / Auto-rollback                   | Done   | After the switch, the new version is checked again with users on it, and moved back automatically if it fails (#127). On VCL we gave a version a fault that only started after the switch: it passed the first check, then was rolled back automatically about 110 seconds after users moved to it (#209)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Release complete, previous slot kept warm        | Done   | The old version keeps running after a switch, so users can be moved back in seconds. Only one release or setup run can change production at a time (#133)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Start on merge to `main`                         | Done   | Merging a release into `main` starts the production release by itself, from a build machine on the cluster (#127, #225). v0.5.0 and v0.5.1 went out this way with no manual steps: the new backend passed its checks while idle (about 1,500 requests, no errors, 95% answered within 48 ms), took over from the live slot, passed again with users on it, and the old version was kept as a backup. The frontend hadn't changed, so it was left alone ([v0.5.0](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44428494366), [v0.5.1](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44438843467)). Each release now shows under the repository's Deployments page (#247). In our evaluation, all four healthy releases went through and none was turned away by mistake (#209) |
+| Start on merge to `main`                         | Done   | Merging a release into `main` starts the production release by itself, from a build machine on the cluster (#127, #225). v0.5.0 and v0.5.1 went out this way with no manual steps: the new backend passed its checks while idle (about 1,500 requests, no errors, 95% answered within 48 ms), took over from the live slot, passed again with users on it, and the old version was kept as a backup. The frontend hadn't changed, so it was left alone (v0.5.0, v0.5.1). Each release now shows under the repository's Deployments page (#247). In our evaluation, all four healthy releases went through and none was turned away by mistake (#209) |
 
 Beyond the figure: releases only move forward; going back uses the kept backup or a fix. When both parts change, the backend goes first, since the frontend depends on it. Each release saves its result and measurements. The test account used by the checks leaves shopping carts and logins behind, so every release now starts a delayed cleanup that removes them (#206, #252). After v0.5.1 it deleted 20 test carts and their 20 logins.
 
@@ -97,45 +99,45 @@ Beyond the figure: each part of the app runs two copies on different machines, a
 
 ### Harsha Vardhan Puvvadi: Depth 1, Kubernetes platform
 
-- CI tests and lint on the self-hosted runner: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/16
-- Semgrep static analysis: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/c40077f18fd7d0ef1778b00c4a01414f08ae4519
-- Staging manifests and local k3d: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/341af751ab6e3f77bace559e235db8a80f0f3e77
-- Ansible playbook for K3s on VCL: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/201a25a9cb18a1d7dbc9414f3782a55e99f580ad
-- Agents joining the K3s server: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/adbaeeb672ec45716ab5c9d890b45d0d91013dcf
-- Production against a database host: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/12ca1225b8eea4742ac2d2ea7ecf2cce800212d1
-- Replicas spread across nodes: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/58e2f6f710e66db283bedff5c6c87476c35e2231
-- Production safety fixes released in v0.4.0 (backups, database user, lock, firewall, convergence): PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/173 and release https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/199
-- Monitoring stack and the deploy runner from the playbook: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/210 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/225
-- Groq key kept out of process arguments, and no npm cache uploads from the runner: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/224 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/236
-- Releases published automatically, and the Cut release workflow: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/247 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/251
-- Releases v0.5.0 and v0.5.1: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/243 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/254
+- CI tests and lint on the self-hosted runner: PR #16
+- Semgrep static analysis: https://github.com/harsha711/Howl2Go/commit/b8ba80d17a5980047faf598a298511a3b835315a
+- Staging manifests and local k3d: https://github.com/harsha711/Howl2Go/commit/e63398d7aba470530c8a59c583fe48d1426785a4
+- Ansible playbook for K3s on VCL: https://github.com/harsha711/Howl2Go/commit/2fc63524b7cd0d1b6fdcfa7cd5cee060ea97056e
+- Agents joining the K3s server: https://github.com/harsha711/Howl2Go/commit/5a63413aaaaf7c6dcc1f253c75dbbee700dae20c
+- Production against a database host: https://github.com/harsha711/Howl2Go/commit/63dc1e35f317262194e723d8a214d2bfb69f8a79
+- Replicas spread across nodes: https://github.com/harsha711/Howl2Go/commit/74fe374c425ca808d10ed16e379b980e5297222b
+- Production safety fixes released in v0.4.0 (backups, database user, lock, firewall, convergence): PR #173 and release PR #199
+- Monitoring stack and the deploy runner from the playbook: PR #210 and PR #225
+- Groq key kept out of process arguments, and no npm cache uploads from the runner: PR #224 and PR #236
+- Releases published automatically, and the Cut release workflow: PR #247 and PR #251
+- Releases v0.5.0 and v0.5.1: PR #243 and PR #254
 
 ### Sailesh Sridhar: Depth 2, observability and SLO-gated releases
 
-- Backend health endpoints and metrics: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/4
-- Monitoring stack and SLOs: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/11
-- Blue/green production slots and release scripts: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/7
-- Synthetic traffic for release checks: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/71
-- SLO gate for release candidates: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/99
-- Test-only fault injection: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/95
-- Versioned release images: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/104
-- Grafana dashboards as code: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/114
-- Alert rules: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/178
-- Release to production on merge to `main` (SLO gate, switch, automatic rollback, production lock): PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/127 and commit https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/2882fecde675a0b910234d08a47d445fd7b8e27d
-- Release-branch workflow (lint and test gates, image scan, staging deploy, smoke check): PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/192
-- Release evaluation on VCL, eleven runs with their result files: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/209
-- Cleanup of the release test account after every release: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/206 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/252
-- The first automatic releases, v0.5.0 and v0.5.1: production runs https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44428494366 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/44438843467
+- Backend health endpoints and metrics: PR #4
+- Monitoring stack and SLOs: PR #11
+- Blue/green production slots and release scripts: PR #7
+- Synthetic traffic for release checks: PR #71
+- SLO gate for release candidates: PR #99
+- Test-only fault injection: PR #95
+- Versioned release images: PR #104
+- Grafana dashboards as code: PR #114
+- Alert rules: PR #178
+- Release to production on merge to `main` (SLO gate, switch, automatic rollback, production lock): PR #127 and commit https://github.com/harsha711/Howl2Go/commit/f314eb19c65a2816bc728782d2442f2935d49111
+- Release-branch workflow (lint and test gates, image scan, staging deploy, smoke check): PR #192
+- Release evaluation on VCL, eleven runs with their result files: PR #209
+- Cleanup of the release test account after every release: PR #206 and PR #252
+- The first automatic releases, v0.5.0 and v0.5.1: production runs 44428494366 and 44438843467
 
 ### Adit Shah: Depth 3, resilience and performance validation
 
-- CI for release branches and isolated Groq tests: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/33
-- k6 smoke checks, which every release runs on staging: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/40
-- Pod-recovery plan, backend CI install and Jest kept out of the backend's runtime dependencies: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/100, https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/111 and https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/188
-- Baseline traffic profiles: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/73
-- Server SLO check for staging experiments: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/170 and commit https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/commit/b5f5d0ad0c403873c52d43b1b9bbafe247322874
-- Retryable errors during provider outages: PR https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/189
-- In review, with results measured by hand on VCL staging: the baseline runner https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/149 to https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/153, failure experiments https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/97 and #155 to #169 with results in https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/158, the capacity study https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/232, the scorecard https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/231, the performance and recovery gate https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/193, #195, #197, #201, #204 and #205, and the staging experiment mode https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/190 (approved)
+- CI for release branches and isolated Groq tests: PR #33
+- k6 smoke checks, which every release runs on staging: PR #40
+- Pod-recovery plan, backend CI install and Jest kept out of the backend's runtime dependencies: PR #100, PR #111 and PR #188
+- Baseline traffic profiles: PR #73
+- Server SLO check for staging experiments: PR #170 and commit https://github.com/harsha711/Howl2Go/commit/30c88b96f9d0717dabc7d7622363f564e6c1bd21
+- Retryable errors during provider outages: PR #189
+- In review, with results measured by hand on VCL staging: the baseline runner PR #149 to PR #153, failure experiments PR #97 and #155 to #169 with results in PR #158, the capacity study PR #232, the scorecard PR #231, the performance and recovery gate PR #193, #195, #197, #201, #204 and #205, and the staging experiment mode PR #190 (approved)
 
 ## 3. Modifications and pivots from the proposal
 

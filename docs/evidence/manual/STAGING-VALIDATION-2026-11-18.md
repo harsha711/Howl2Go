@@ -46,8 +46,8 @@ identifies the assembled published increments. Actual private account values wer
 scanned on the VM before export, and report hashes were verified after transfer.
 
 These are new-reservation measurements, separate from the historical records of
-[the earlier matrix](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/158) and
-[the earlier gate assessment](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/197).
+the earlier matrix and
+the earlier gate assessment.
 Final evidence retrieval for the separate candidate/fault/handoff run is blocked
 by VM SSH access. This reference archive alone does not establish that the full
 job passed. Protected GitHub activation and production release enforcement remain

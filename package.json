@@ -19,15 +19,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO.git"
+    "url": "git+https://github.com/harsha711/Howl2Go.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues"
+    "url": "https://github.com/harsha711/Howl2Go/issues"
   },
-  "homepage": "https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO#readme",
+  "homepage": "https://github.com/harsha711/Howl2Go#readme",
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^16.2.4"

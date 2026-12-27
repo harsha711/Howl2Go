@@ -290,7 +290,7 @@ resource sampling. The backend integration test additionally uses the actual app
 with `NODE_ENV=production`, validates persistent cart sessions over HTTP, and
 collects three short local runs. Its MongoDB instance is always ephemeral; it
 never uses an existing application database. Clients, session stores, servers,
-timers, and changed environment values are cleaned up. CI runs lint and the Node contract tests on the self-hosted
+timers, and changed environment values are cleaned up. CI runs lint and the Node contract tests on a GitHub-hosted
 runner, with no staging traffic, MongoDB, or repository secrets.
 
 Planned staging execution policy: load, stress and spike run once per release

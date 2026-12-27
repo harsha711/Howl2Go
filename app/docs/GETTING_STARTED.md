@@ -10,7 +10,7 @@ Howl2Go eliminates traditional menu browsing by using **AI-powered natural langu
 
 **Key Features:**
 - Natural language search (e.g., "high protein low carb under 500 calories")
-- Search across 1,148+ items from 6 major fast-food chains
+- Search across 1,146 items from 6 major fast-food chains
 - Smart nutritional filtering
 - User authentication and shopping cart
 - Session-based cart for guest users
@@ -37,7 +37,7 @@ Howl2Go eliminates traditional menu browsing by using **AI-powered natural langu
 
 **1. Clone the Repository**
 ```bash
-cd "CSC-519-Project-HOWL2GO/app"
+cd "Howl2Go/app"
 ```
 
 **2. Setup Backend**
@@ -395,7 +395,7 @@ npm test
 ## Support & Community
 
 **Report Issues:**
-- GitHub Issues: [github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues)
+- GitHub Issues: [github.com/harsha711/Howl2Go/issues](https://github.com/harsha711/Howl2Go/issues)
 
 **Get Help:**
 - Check existing issues

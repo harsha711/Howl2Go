@@ -290,7 +290,7 @@ Object.defineProperty(window, 'location', {
 
 ### GitHub Actions
 
-Tests run automatically on push/PR on the self-hosted runner:
+Tests run automatically on push/PR on GitHub-hosted runners:
 
 - `.github/workflows/frontend-ci.yml` - lint, tests and production build
 - `.github/workflows/backend-ci.yml` - backend tests against MongoDB Memory Server
@@ -367,7 +367,7 @@ open coverage/lcov-report/index.html
 ### Internal Docs
 - [Developer Setup](DEVELOPER_SETUP.md)
 - [API Documentation](API_DOCUMENTATION.md)
-- [Contributing Guidelines](../CONTRIBUTING.md)
+- [Contributing Guidelines](../../CONTRIBUTING.md)
 
 ---
 

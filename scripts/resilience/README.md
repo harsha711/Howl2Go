@@ -3,7 +3,7 @@
 This increment identifies one eligible staging backend pod. It does not delete
 pods, change configuration, start traffic or establish that an experiment can
 execute. The proposed experiment contracts are tracked in
-[#96](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/96).
+#96.
 
 With Python 3, kubectl and authorized read access to the confirmed staging
 cluster, run from the repository root:
@@ -37,7 +37,7 @@ use a UID-preconditioned single-pod deletion, and validate the isolated database
 API health, compatible baseline, workload/telemetry and recovery/cleanup path.
 Those gates are intentionally not certified by this inventory planner. Integrated
 performance tooling is still tracked in
-[#53](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/53).
+#53.
 
 Run the isolated checks without Kubernetes or credentials:
 
@@ -47,7 +47,7 @@ python3 -m unittest discover -s scripts/resilience/tests -v
 ```
 
 The tests use synthetic inventory and a local kubectl fixture; they are not
-evidence of a live recovery experiment. The self-hosted resilience CI workflow
+evidence of a live recovery experiment. The resilience CI workflow
 runs these checks without cluster access or package downloads.
 
 The library accepts explicit `backend` or `frontend` component selection for

@@ -18,7 +18,7 @@ describe('Footer Component', () => {
     render(<Footer />)
     expect(screen.getByText('GitHub').closest('a')).toHaveAttribute(
       'href',
-      'https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO'
+      'https://github.com/harsha711/Howl2Go'
     )
   })
 

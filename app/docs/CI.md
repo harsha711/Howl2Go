@@ -114,19 +114,20 @@ builds new images.
 The cluster's runner runs code from the release branch with the cluster's
 kubeconfig. The job runs only for `release/` branches, but that check, like the
 environment's branch rule, only covers this workflow: a workflow file pushed to
-any branch can ask for `runs-on: deploy`. That's acceptable only while the
-repository is private and only collaborators can push to it.
+any branch can ask for `runs-on: deploy`. That was acceptable in the private
+course repository, where only collaborators could push. **Don't register a `deploy`
+or other self-hosted runner on this public repository:** a pull request could run
+code on it.
 
 ## Runner and secrets
 
-GitHub-hosted runners are disabled for this repository. The runner setup must
-register a Linux self-hosted VCL runner and document re-registration after a VCL
-reservation expires. A queued job needs an online runner carrying the
-`self-hosted` label; changing workflow triggers does not provision one.
+CI runs on GitHub-hosted `ubuntu-24.04` runners, which already have Docker, Python 3,
+curl and the other tools the jobs use. The private course repository used self-hosted
+VCL runners instead, because GitHub-hosted ones were disabled there.
 
-The runner needs Docker access, the `timeout` utility, the Node.js release in `.nvmrc` through `actions/setup-node`, npm, Python 3
-with `venv`, curl, SHA-256 verification tools, and outbound access to GitHub,
-npm, the pinned Semgrep dependencies/rule registry, and the MongoDB container registry.
+The staging, production and endurance jobs need runners on the cluster (`deploy` and
+`performance`). They are off unless the repository variables `STAGING_RELEASES`,
+`PRODUCTION_RELEASES` or `PERFORMANCE_EXPERIMENTS` are `on`, so here they are skipped.
 
 Backend CI requires no repository secrets. These test secrets are optional:
 
@@ -147,8 +148,8 @@ missing/malformed URIs and database paths other than `/howl2go-test` before
 starting Jest. Test credentials are supplied through the step environment,
 not written to a `.env` file.
 
-The runner CPU lacks AVX, which MongoDB 5.0+ requires, so CI uses the compatible
-`mongo:4.4.30` container. An AVX-capable local machine, or a supported Apple Silicon
+CI uses the same `mongo:4.4.30` that production runs. The course's VCL machines lack
+AVX, which MongoDB 5.0+ requires. An AVX-capable local machine, or a supported Apple Silicon
 machine, can use the temporary database mode below.
 
 Backend CI sets `MONGOMS_DISABLE_POSTINSTALL=true` only during `npm ci` to skip
@@ -171,7 +172,7 @@ used for the final checks. CI no longer depends on outbound database connections
 Pull requests use `pull_request`, not `pull_request_target`. Fork/Dependabot PRs
 do not normally receive repository secrets, but backend tests can run with the
 local container and CI-only fallback values. Repository/enterprise policy must
-still allow the workflow to execute on an available self-hosted runner. Do not
+still allow the workflow to run. Do not
 give untrusted code privileged secrets or unrestricted access to the runner.
 
 ## Backend jobs failing before tests
@@ -187,8 +188,8 @@ df -i
 ```
 
 The earlier ENOSPC incident came from anonymous MongoDB test volumes left by
-container cleanup without `-v` ([#118](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/118)).
-[#119](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/119) changed
+container cleanup without `-v` (#118).
+#119 changed
 cleanup to `docker rm -fv`; the install download was where the full disk showed
 up, rather than the cause of all the retained data. Check finished CI containers
 and dangling volumes first:

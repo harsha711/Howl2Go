@@ -84,10 +84,10 @@ We'll cover both options in [Section 4: MongoDB Setup](#4-mongodb-setup).
 
 ```bash
 # Clone the repository
-git clone https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO.git
+git clone https://github.com/harsha711/Howl2Go.git
 
 # Navigate to the project directory
-cd CSC-519-Project-HOWL2GO
+cd Howl2Go
 
 # Navigate to app (main project folder)
 cd "app"
@@ -717,7 +717,7 @@ npm run dev
 
 ## 8. Database Seeding
 
-The project includes a fast food nutrition database with 1,148+ items from major chains.
+The project includes a fast food nutrition database with 1,146 items from major chains.
 
 ### Understanding the Data
 
@@ -765,7 +765,7 @@ First row data (for debugging):
 Available columns: [ 'Company', 'Item', 'Calories', 'Calories from Fat', ... ]
 Sample values: { Company: "McDonald's", Item: 'Egg McMuffin', ... }
 
-Parsed 1148 items from CSV
+Parsed 1146 items from CSV
 
 Sample parsed item:
 {
@@ -785,7 +785,7 @@ Sample parsed item:
   "weightWatchersPoints": 7
 }
 
-✅ Successfully imported 1148 fast food items
+✅ Successfully imported 1146 fast food items
 
 Companies in database: 6
   - McDonald's
@@ -807,7 +807,7 @@ Sample items with nutrition data:
 1. Download MongoDB Compass: https://www.mongodb.com/products/compass
 2. Connect using your connection string
 3. Browse to `howl2go` database → `fastfooditems` collection
-4. You should see 1,148 documents
+4. You should see 1,146 documents
 
 **Using MongoDB Shell:**
 ```bash
@@ -819,7 +819,7 @@ use howl2go
 
 # Count documents
 db.fastfooditems.countDocuments()
-# Should return: 1148
+# Should return: 1146
 
 # View sample document
 db.fastfooditems.findOne()
@@ -1986,7 +1986,7 @@ ANALYZE=true npm run build
 ### Need More Help?
 
 **Project Resources:**
-- GitHub Issues: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues
+- GitHub Issues: https://github.com/harsha711/Howl2Go/issues
 - API Documentation: [LLM_API_DOCUMENTATION.md](../Howl2Go_backend/documentation/LLM_API_DOCUMENTATION.md)
 - Getting Started Guide: [GETTING_STARTED.md](GETTING_STARTED.md)
 

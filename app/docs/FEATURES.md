@@ -141,7 +141,7 @@ POST /api/food/recommend
 
 ### 4. Fast Food Database
 
-**Database:** MongoDB with 1,148+ fast food items
+**Database:** MongoDB with 1,146 fast food items
 
 **Supported Restaurants:**
 - McDonald's
@@ -386,7 +386,7 @@ npm test
 
 ---
 
-**Document Maintained By:** CSC-519-Project-HOWL2GO
+**Document Maintained By:** Howl2Go
 **Last Updated:** November 6th, 2025
 
 *Crave it. Find it. Instantly.*

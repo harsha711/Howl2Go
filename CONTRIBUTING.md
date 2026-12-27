@@ -6,7 +6,7 @@ Thank you for your interest in making Howl2Go a smarter food delivery platform. 
 
 ## Code of Conduct
 
-Contributors are expected to maintain a respectful, inclusive, and constructive environment. Please read our [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) before contributing.
+Contributors are expected to maintain a respectful, inclusive, and constructive environment. Please read our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before contributing.
 
 **In brief:**
 - Be respectful and welcoming
@@ -19,7 +19,7 @@ Contributors are expected to maintain a respectful, inclusive, and constructive 
 ## Ways to Contribute
 
 ### Bug Reports
-Use [GitHub Issues](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues) for reproducible bugs, with a clear title, expected vs. actual behavior, and environment details.
+Use [GitHub Issues](https://github.com/harsha711/Howl2Go/issues) for reproducible bugs, with a clear title, expected vs. actual behavior, and environment details.
 
 **Example:**
 ```
@@ -48,9 +48,9 @@ Open an issue with rationale and user impact.
 Help clarify or expand docs, fix errors, and update examples.
 
 **Areas to improve:**
-- User guides ([docs/GETTING_STARTED.md](docs/GETTING_STARTED.md))
-- API documentation ([docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md))
-- Setup guides ([docs/DEVELOPER_SETUP.md](docs/DEVELOPER_SETUP.md))
+- User guides ([docs/GETTING_STARTED.md](app/docs/GETTING_STARTED.md))
+- API documentation ([docs/API_DOCUMENTATION.md](app/docs/API_DOCUMENTATION.md))
+- Setup guides ([docs/DEVELOPER_SETUP.md](app/docs/DEVELOPER_SETUP.md))
 - Code comments
 
 ### Code
@@ -68,20 +68,20 @@ Submit improvements for backend (API, performance, security), frontend (UI, acce
 ## Quick Start
 
 ### 1. Fork the Repo
-1. Visit https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO
+1. Visit https://github.com/harsha711/Howl2Go
 2. Click "Fork" button
 3. Clone to your workspace:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CSC-519-Project-HOWL2GO.git
-cd CSC-519-Project-HOWL2GO/app
+git clone https://github.com/YOUR_USERNAME/Howl2Go.git
+cd Howl2Go/app
 
 # Add upstream remote
-git remote add upstream https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO.git
+git remote add upstream https://github.com/harsha711/Howl2Go.git
 ```
 
 ### 2. Set Up
-Follow [DEVELOPER_SETUP.md](docs/DEVELOPER_SETUP.md) and ensure both backend and frontend run locally.
+Follow [DEVELOPER_SETUP.md](app/docs/DEVELOPER_SETUP.md) and ensure both backend and frontend run locally.
 
 **Quick setup:**
 ```bash
@@ -379,8 +379,8 @@ Update relevant guides/docs with all non-trivial changes.
 - Fixing significant bugs
 
 **What to update:**
-- **User docs:** [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md), [docs/FEATURES.md](docs/FEATURES.md)
-- **Developer docs:** [docs/DEVELOPER_SETUP.md](docs/DEVELOPER_SETUP.md), [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)
+- **User docs:** [docs/GETTING_STARTED.md](app/docs/GETTING_STARTED.md), [docs/FEATURES.md](app/docs/FEATURES.md)
+- **Developer docs:** [docs/DEVELOPER_SETUP.md](app/docs/DEVELOPER_SETUP.md), [docs/API_DOCUMENTATION.md](app/docs/API_DOCUMENTATION.md)
 - **Code comments:** JSDoc for functions, inline comments for complex logic
 
 **Documentation style:**
@@ -417,16 +417,16 @@ curl -X POST http://localhost:4000/api/food/search \
 
 **GitHub Discussions:**
 Best for general questions, ideas, and discussions.
-https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/discussions
+https://github.com/harsha711/Howl2Go/discussions
 
 **GitHub Issues:**
 Best for bug reports and specific technical problems.
-https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues
+https://github.com/harsha711/Howl2Go/issues
 
 **Documentation:**
 - [README.md](README.md) - Project overview
-- [docs/DEVELOPER_SETUP.md](docs/DEVELOPER_SETUP.md) - Setup guide
-- [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) - API reference
+- [docs/DEVELOPER_SETUP.md](app/docs/DEVELOPER_SETUP.md) - Setup guide
+- [docs/API_DOCUMENTATION.md](app/docs/API_DOCUMENTATION.md) - API reference
 
 ### Recognition
 
@@ -450,7 +450,7 @@ https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues
 ## Common Questions
 
 **Q: What should I work on?**
-Check [good first issue](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/labels/good%20first%20issue) and [help wanted](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/labels/help%20wanted) labels.
+Check good first issue and help wanted labels.
 
 **Q: How long does PR review take?**
 Usually 2-3 business days for initial review.
@@ -514,14 +514,14 @@ npm run build               # Verify build works
 
 ## Thank You!
 
-Thank you for helping build Howl2Go. Contribute, learn, and collaborate with us! For questions, open a [GitHub Discussion](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/discussions) or tag maintainers in [Issues](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues).
+Thank you for helping build Howl2Go. Contribute, learn, and collaborate with us! For questions, open a [GitHub Discussion](https://github.com/harsha711/Howl2Go/discussions) or tag maintainers in [Issues](https://github.com/harsha711/Howl2Go/issues).
 
 **Quick Links:**
-- [Code of Conduct](../CODE_OF_CONDUCT.md)
-- [Developer Setup](docs/DEVELOPER_SETUP.md)
-- [API Documentation](docs/API_DOCUMENTATION.md)
-- [Features](docs/FEATURES.md)
-- [GitHub Repository](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Developer Setup](app/docs/DEVELOPER_SETUP.md)
+- [API Documentation](app/docs/API_DOCUMENTATION.md)
+- [Features](app/docs/FEATURES.md)
+- [GitHub Repository](https://github.com/harsha711/Howl2Go)
 
 **Happy Contributing!** 🚀
 

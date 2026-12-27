@@ -23,10 +23,10 @@ After each run the release-test cleanup Job completed and removed the carts and 
 
 ## v0.6.1 through the workflows
 
-- Pushing `release/v0.6.1` started [staging run 46041848392](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/46041848392). It passed in 17 minutes: smoke check, SLO check under load and pod recovery (ready in about 9 s, traffic back in about 11 s, no dropped requests).
-- [PR #283](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/283) was approved and merged into `main` at 18:24:04. The push started [production run 46049185241](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/actions/runs/46049185241) at 18:24:06.
+- Pushing `release/v0.6.1` started staging run 46041848392. It passed in 17 minutes: smoke check, SLO check under load and pod recovery (ready in about 9 s, traffic back in about 11 s, no dropped requests).
+- PR #283 was approved and merged into `main` at 18:24:04. The push started production run 46049185241 at 18:24:06.
 - The run found that both components had changed. The backend was switched from green to blue at 18:31:11, and the frontend from blue to green at 18:43:47, each after passing its preview gate and then its live check. 0 of 6,983 test requests failed.
-- The release was published as [v0.6.1](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/releases/tag/v0.6.1) at 18:50:06. Nobody approved or ran anything between the merge and the publish. The whole run took 26 min 3 s.
+- The release was published as [v0.6.1](https://github.com/harsha711/Howl2Go/tree/v0.6.1) at 18:50:06. Nobody approved or ran anything between the merge and the publish. The whole run took 26 min 3 s.
 - The previous versions kept running in the idle slots for rollback.
 
 ![Grafana blue/green dashboard during the v0.6.1 release (times in EST).](grafana-v061-production-release.png)

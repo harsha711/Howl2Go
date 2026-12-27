@@ -43,7 +43,7 @@ npm run test:performance
 ```
 
 Lint reuses the existing backend tooling. The performance CI workflow runs these
-checks on the self-hosted runner for relevant changes and does not require
+checks on GitHub-hosted runners for relevant changes and does not require
 credentials or staging. Smoke and baseline tooling share this lint configuration
 and a single root lint-staged entry.
 This increment contains no HTTP workload, execution command, telemetry collector

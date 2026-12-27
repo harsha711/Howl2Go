@@ -469,12 +469,12 @@ mongosh
 
 ## Support
 
-- **GitHub**: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO
+- **GitHub**: https://github.com/harsha711/Howl2Go
 - **Email**: support_howl2go@gmail.com
-- **Issues**: https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues
+- **Issues**: https://github.com/harsha711/Howl2Go/issues
 
 ---
 
 **API Version:** 1.0.0
 **Last Updated:** January 2025
-**Project:** Howl2Go - CSC-519-Project-HOWL2GO
+**Project:** Howl2Go - Howl2Go

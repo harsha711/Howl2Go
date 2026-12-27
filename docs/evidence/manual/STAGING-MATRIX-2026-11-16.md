@@ -20,7 +20,7 @@ The first process attempt exceeded its unchanged ten-failure budget with twelve
 connection failures and aborted. Its incomplete fault timing/post window remains
 in the excluded diagnostics. The later prospective repeat does not relabel it.
 The provider application bug was subsequently corrected and measured as
-`200 -> 503 -> 200` in [the later gate-runner record](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/pull/197).
+`200 -> 503 -> 200` in the later gate-runner record.
 Memory and Mongo outcomes remain explicit misses, not successful availability
 claims. Matched-route server SLOs can pass while client availability fails;
 connection failures, pre-route errors and dropped work stay in client evidence.
