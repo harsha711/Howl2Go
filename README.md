@@ -1,52 +1,55 @@
-# Howl2Go: DevOps Pipeline
+# Howl2Go
 
-<div align="center">
+**Search fast food in plain English, on a Kubernetes platform that tests, releases and rolls itself back.**
 
-**CSC 519 DevOps project: the pipeline that tests, releases, monitors and stress-tests the Howl2Go web app**
-
-**[Final report (PDF)](final_report.pdf)** • **[From a feature to production](app/docs/RELEASE.md)**
-
-<!-- Pipeline -->
-
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?logo=githubactions)](.github/workflows)
-[![K3s](https://img.shields.io/badge/K3s-Kubernetes-FFC61C?logo=k3s)](deploy/)
-[![Ansible](https://img.shields.io/badge/Ansible-Provisioning-EE0000?logo=ansible)](deploy/ansible/README.md)
-[![Prometheus](https://img.shields.io/badge/Prometheus-Grafana-E6522C?logo=prometheus)](monitoring/README.md)
-[![k6](https://img.shields.io/badge/k6-Load_Tests-7D64FF?logo=k6)](tests/k6/README.md)
-[![Trivy](https://img.shields.io/badge/Trivy-Image_Scan-1904DA)](scripts/release/build-images.sh)
-
-<!-- Application -->
-
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-5-000000?logo=express)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-4.4-47A248?logo=mongodb)](https://www.mongodb.com/)
+[![Backend CI](https://github.com/harsha711/Howl2Go/actions/workflows/backend-ci.yml/badge.svg?branch=main)](https://github.com/harsha711/Howl2Go/actions/workflows/backend-ci.yml)
+[![Frontend CI](https://github.com/harsha711/Howl2Go/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/harsha711/Howl2Go/actions/workflows/frontend-ci.yml)
+[![Static Analysis](https://github.com/harsha711/Howl2Go/actions/workflows/static-analysis.yml/badge.svg?branch=main)](https://github.com/harsha711/Howl2Go/actions/workflows/static-analysis.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-</div>
+**[▶ Demo video (9 min)](https://github.com/harsha711/Howl2Go/releases/download/v0.7.1/howl2go-devops-demo.mp4)** · **[Final report](final_report.md)** ([PDF](final_report.pdf)) · **[CI and release history](docs/evidence/ci-history/README.md)** · **[Measured results](docs/evidence)**
 
----
+[![Grafana during the v0.6.1 release: users move from one blue/green slot to the other with no errors](docs/evidence/final-release/grafana-v061-production-release.png)](https://github.com/harsha711/Howl2Go/releases/download/v0.7.1/howl2go-devops-demo.mp4)
 
-## What this project is
+Type _"high protein burger with low saturated fat"_. An LLM (Qwen3.8 27B through Groq) turns it into validated criteria, the backend builds a MongoDB query from them, and 1,146 menu items from six chains are filtered and ranked. Around the app is a full delivery pipeline: Ansible builds the K3s cluster, and each release is tested on staging, moved into production blue/green, and rolled back automatically if it misses its service level objectives (SLOs).
 
-Howl2Go is an existing food-discovery web app: a Next.js frontend, an Express backend, MongoDB, and natural-language search through the Groq API (see [The application](#the-application) below). It is the workload. The CSC 519 project is the DevOps pipeline around it:
+## Results
 
-- **Depth 1:** one Ansible command builds a K3s cluster on VCL machines, with staging, production, a separate database host, monitoring and the runner that deploys releases.
-- **Depth 2:** Prometheus, Grafana and Alertmanager measure the service, and blue/green releases are promoted, rejected or rolled back by service level objectives (SLOs).
-- **Depth 3:** k6 traffic and controlled failures check every release on staging, and longer tests measure capacity and endurance.
+Measured on NC State VCL machines in November 2026. Each number links to its evidence.
 
-Where to start:
+| What | Result |
+| --- | --- |
+| Four blank machines to a running platform, one command | [15 min 19 s](docs/evidence/final-release/README.md), then 4 min 15 s for a repeat run |
+| Production releases through GitHub Actions | [10 of 10 passed](docs/evidence/ci-history/README.md) |
+| SLO gate evaluation | [4 of 4 healthy versions released, 6 of 6 faulty ones stopped or rolled back](docs/evidence/depth2/README.md) |
+| Rollback of a fault that starts after users move | [About 110 s](docs/evidence/depth2/README.md) |
+| Users' requests during a healthy backend switch | [0 of 3,612 test requests failed](docs/evidence/final-release/README.md) |
+| Recovery from a deleted backend pod | [11.3 s](docs/evidence/staging-checks/2026-11-20-backend-recovery.md) |
+| Two-hour endurance test | [144,002 requests, 0 failures](docs/evidence/endurance/2026-11-22-endurance.md) |
+| Capacity on a 4-vCPU host | [Healthy at 40 requests/s, not at 80](docs/evidence/endurance/2026-11-22-endurance.md) |
 
-- **Report:** [final_report.pdf](final_report.pdf) (source: [final_report.md](final_report.md)), with the earlier [status_report.md](status_report.md)
-- **Releases:** [GitHub releases](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/releases). v0.7.0 went through every step of the pipeline, from Cut release to production
+These load tests cover the backend API, not the LLM search. The VCL cluster has since expired, so the pipeline's deploy jobs are switched off here; CI still runs on every change.
 
 ## How a change reaches production
 
-![HOWL2GO CI/CD pipeline: CI into dev, the release branch tested on staging, the SLO-gated blue/green release into production, observability and the Ansible infrastructure workflow](docs/figures/howl2go-cicd-pipeline.png)
+![CI/CD pipeline: CI into dev, the release branch tested on staging, the SLO-gated blue/green release into production, observability and the Ansible infrastructure workflow](docs/figures/howl2go-cicd-pipeline.png)
 
-The figure is the design from the proposal. The [final report](final_report.pdf) lists what changed since then: for example, production normally reuses the release branch's images, and alerts are not sent to Discord.
+1. A pull request into `dev` must pass lint, tests and static analysis.
+2. A release branch builds and scans the images, deploys staging, and runs a smoke check, an SLO check under load and a pod-recovery check.
+3. Merging it into `main` deploys to the idle blue/green slot, sends test traffic and checks the SLOs. Users move only if it passes, and move back if the live check then fails.
 
-In short: a feature branch goes into `dev` through a reviewed pull request that must pass lint, tests and static analysis. Pushing a release branch runs those checks again, builds and scans the images, deploys staging and tests it there. Merging the release branch into `main` deploys each changed component to the idle blue/green slot, checks it against the SLOs before and after users are moved to it, and moves them back if it fails.
+The figure is the original design. The [final report](final_report.md) lists what changed; for example, alerts show in Alertmanager and Grafana but aren't sent to Discord.
+
+## Who built what
+
+The app started as a 2025 software engineering project. In 2026 its search was rebuilt and a three-person CSC 519 (DevOps) team built the platform in a private university repository, which was then merged here with its commit history.
+
+| Person | Main work |
+| --- | --- |
+| **Harsha Vardhan Puvvadi** | LLM search (original service, and the 2026 criteria validation, ranking and fallback); Ansible and K3s platform, staging, database host and backups, secrets, CI, deploy runner and release automation |
+| **Sailesh Sridhar** | Metrics, Prometheus and Grafana, SLO gate, blue/green release and rollback |
+| **Adit Shah** | k6 load tests, staging SLO and recovery checks, capacity and endurance studies |
+| **Samarth Shah, Jai Ramani, P J** | The 2025 app with Harsha: frontend, search prompt and tests, documentation |
 
 ## Where to find each part
 
@@ -58,7 +61,7 @@ In short: a feature branch goes into `dev` through a reviewed pull request that 
 | Linting and testing      | [backend-ci.yml](.github/workflows/backend-ci.yml), [frontend-ci.yml](.github/workflows/frontend-ci.yml) and [static-analysis.yml](.github/workflows/static-analysis.yml), which [release-branch.yml](.github/workflows/release-branch.yml) also runs before it builds anything                                                          |
 | Secret management        | GitHub Secrets hold what the workflows need, listed in [CI.md](app/docs/CI.md). The playbook creates the application's own keys on the cluster, and reads the Groq key, the Grafana password and the runner's token from an encrypted Ansible Vault file ([Secrets in Ansible Vault](deploy/ansible/README.md#secrets-in-ansible-vault)) |
 | Ansible                  | [deploy/ansible/](deploy/ansible/README.md)                                                                                                                                                                                                                                                                                              |
-| Branch protection        | `dev` and `main` need a review and passing `backend-test`, `frontend-test` and `semgrep`. Release branches are protected too                                                                                                                                                                                                             |
+| Branch protection        | In the course repository, `dev` and `main` needed a review and passing `backend-test`, `frontend-test` and `semgrep`. Release branches were protected too                                                                                                                                                                                                             |
 | Release branch trigger   | [release-branch.yml](.github/workflows/release-branch.yml) on a push to `release/**`, [production.yml](.github/workflows/production.yml) on a merge into `main`                                                                                                                                                                          |
 | Deployment strategy      | Blue/green with automatic rollback: [deploy/production/](deploy/production/README.md), [release.sh](scripts/release/release.sh)                                                                                                                                                                                                          |
 | Containerized deployment | [backend](app/Howl2Go_backend/Dockerfile) and [frontend](app/Howl2Go_frontend/Dockerfile) images, one per commit, built and scanned by [build-images.sh](scripts/release/build-images.sh)                                                                                                                                                |
@@ -149,7 +152,7 @@ All workflows are in [.github/workflows/](.github/workflows). Pull requests into
 
 ## Tools
 
-- GitHub Actions on self-hosted runners: CI, release-branch and production workflows
+- GitHub Actions: CI on GitHub-hosted runners; release and production jobs on a runner in the cluster
 - Docker images in GitHub Container Registry, scanned with Trivy
 - K3s on VCL machines, provisioned with Ansible, with secrets in Ansible Vault; k3d for a local cluster
 - Blue/green releases gated on SLOs, with automatic rollback
@@ -176,13 +179,13 @@ bash scripts/release/tests/run.sh
 monitoring/test-rules.sh
 ```
 
-- About 380 backend and 410 frontend tests, run by CI on every pull request and release branch
+- 446 backend and 433 frontend tests, run by CI on every pull request and release branch
 - Tests for the release scripts, the Ansible roles and the alert rules (`scripts/release/tests/`, `deploy/ansible/tests/`, `monitoring/tests/`)
 
 ## Project structure
 
 ```
-CSC-519-Project-HOWL2GO/
+Howl2Go/
 ├── .github/workflows/        # CI, release-branch and production workflows
 ├── app/
 │   ├── Howl2Go_backend/      # Express.js API server
@@ -201,14 +204,14 @@ CSC-519-Project-HOWL2GO/
 
 ## Known limitations
 
-- The preview copy and staging can be reached from outside the cluster during a release ([#135](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/135)).
-- A backend pod that starts while MongoDB is down restarts until the database is back ([#208](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/208)).
+- The preview copy and staging can be reached from outside the cluster during a release (#135).
+- A backend pod that starts while MongoDB is down restarts until the database is back (#208).
 - Alerts show in Alertmanager and Grafana but aren't sent to Discord.
-- The backend still uses `prom-client`, which its maintainers have deprecated ([#36](https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO/issues/36)).
+- The backend still uses `prom-client`, which its maintainers have deprecated (#36).
 
 ## The application
 
-Howl2Go replaces menus with search in plain English, such as _"meal under 500 calories"_ or _"low fat burger"_. The backend asks an LLM (Qwen3.8 27B through Groq) to turn the query into nutritional criteria, searches 1,160 items from McDonald's, Burger King, Wendy's, KFC and Taco Bell in MongoDB, and ranks the results. Users can sign in, keep a cart and place orders.
+Howl2Go replaces menus with search in plain English, such as _"meal under 500 calories"_ or _"low fat burger"_. The backend asks an LLM (Qwen3.8 27B through Groq) to turn the query into nutritional criteria, searches 1,146 items from McDonald's, Burger King, Wendy's, KFC, Taco Bell and Pizza Hut in MongoDB, and ranks the results. Prices are estimates derived from calories, because the dataset has none. Users can sign in and keep a cart.
 
 | Home Page                                                              | Search Results                                                                 |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -221,8 +224,8 @@ Howl2Go replaces menus with search in plain English, such as _"meal under 500 ca
 Needs Node.js 22.23.5 (`.nvmrc`; `nvm use` picks it up), npm 10, a MongoDB database and a [Groq API key](https://console.groq.com).
 
 ```bash
-git clone https://github.com/hpuvvad_ncstate/CSC-519-Project-HOWL2GO.git
-cd CSC-519-Project-HOWL2GO/app/Howl2Go_backend
+git clone https://github.com/harsha711/Howl2Go.git
+cd Howl2Go/app/Howl2Go_backend
 npm install
 cp .env.example .env
 # Edit .env: set MONGODB_URI and GROQ_API_KEY, and replace JWT_SECRET,
@@ -231,7 +234,7 @@ npm run import:fastfood
 npm run dev
 
 # In a second terminal
-cd CSC-519-Project-HOWL2GO/app/Howl2Go_frontend
+cd Howl2Go/app/Howl2Go_frontend
 npm install
 npm run dev
 ```
