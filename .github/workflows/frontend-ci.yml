@@ -25,8 +25,7 @@ permissions:
 jobs:
     frontend-test:
         # The type of server to run on
-        # GitHub-hosted runners are disabled for this repo by the enterprise admin
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 30
 
         # ⬅️ IMPORTANT: Tell all commands to run inside the frontend folder
@@ -46,7 +45,6 @@ jobs:
               with:
                   # The same release the Dockerfiles run, so CI tests what ships
                   node-version-file: .nvmrc
-                  # No npm cache: the self-hosted runner already keeps ~/.npm between jobs
 
             # 3. Install your project's dependencies
             # 'npm ci' is faster and safer for CI than 'npm install'

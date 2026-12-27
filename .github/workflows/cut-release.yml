@@ -21,8 +21,7 @@ jobs:
     cut:
         # The script runs with RELEASE_TOKEN, so only the copy on main may run, not one from any branch
         if: github.ref == 'refs/heads/main'
-        # GitHub-hosted runners are disabled for this repo by the enterprise admin
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 15
         steps:
             - name: Check out code

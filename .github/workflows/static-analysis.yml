@@ -22,19 +22,15 @@ permissions:
 
 jobs:
     semgrep:
-        # GitHub-hosted runners are disabled for this repo by the enterprise admin
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 30
 
         steps:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-            # Semgrep CE: no account or token. Code scanning (SARIF upload) is off on this private repo,
-            # so findings are printed as ::error annotations instead, which GitHub shows inline on the PR.
-            # The runner has no python3-venv or pip and we have no sudo there, so make the venv without pip
-            # and bootstrap pip from its pinned, checksum-verified wheel. The venv lives in the runner's home
-            # and is reused, so this only downloads once per Semgrep version.
+            # Semgrep CE: no account or token. Findings are printed as ::error annotations instead, which GitHub shows inline on the PR.
+            # pip comes from its pinned, checksum-verified wheel.
             - name: Install Semgrep
               run: |
                   SG="$HOME/.cache/semgrep-1.184.0"

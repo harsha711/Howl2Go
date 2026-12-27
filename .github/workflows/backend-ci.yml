@@ -22,8 +22,7 @@ permissions:
 
 jobs:
     backend-test:
-        # GitHub-hosted runners are disabled for this repo by the enterprise admin
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 30
         steps:
             - name: Checkout
@@ -34,7 +33,6 @@ jobs:
               with:
                   # The same release the Dockerfiles run, so CI tests what ships
                   node-version-file: .nvmrc
-                  # No npm cache: the self-hosted runner already keeps ~/.npm between jobs
 
             - name: Install backend dependencies
               # CI uses the MongoDB container below, so no memory-server binary is needed.
@@ -52,8 +50,7 @@ jobs:
               run: npm run lint
               working-directory: "app/Howl2Go_backend"
 
-            # A throwaway MongoDB on the runner instead of Atlas: the campus network drops about 1 in 3 new
-            # connections, so Atlas runs timed out. 4.4 because mongod 5.0+ needs AVX, which the runner CPU lacks.
+            # A throwaway MongoDB on the runner, the same 4.4 release production runs.
             # Bound to localhost on a random port, and a fresh database every run.
             - name: Start MongoDB
               run: |

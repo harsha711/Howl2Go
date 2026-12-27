@@ -21,8 +21,7 @@ permissions:
 
 jobs:
     promtool:
-        # GitHub-hosted runners are disabled for this repo by the enterprise admin
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 10
         steps:
             - name: Checkout

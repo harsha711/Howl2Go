@@ -28,7 +28,7 @@ jobs:
     build:
         needs: [backend, frontend, static-analysis]
         # The CI runner, which has Docker
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         # Two builds and two scans; the first scan on a new runner also downloads the ~1.7 GB vulnerability database
         timeout-minutes: 45
         permissions:

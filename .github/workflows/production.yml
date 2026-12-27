@@ -26,7 +26,7 @@ jobs:
         # the run is skipped instead of waiting for a runner that isn't there.
         if: github.ref == 'refs/heads/main' && vars.PRODUCTION_RELEASES == 'on'
         # The cluster's own runner: the only machine that reaches its Kubernetes API. It's registered with
-        # this label alone, so the CI workflows' self-hosted jobs, pull requests included, never land on it.
+        # this label alone, so CI jobs, pull requests included, never land on it.
         runs-on: deploy
         timeout-minutes: 10
         permissions:
@@ -58,7 +58,7 @@ jobs:
         needs: plan
         if: needs.plan.outputs.components != ''
         # The CI runner, which has Docker
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 30
         permissions:
             contents: read
@@ -157,7 +157,7 @@ jobs:
             !cancelled() && needs.plan.result == 'success' && contains(needs.plan.outputs.version, '-') &&
             (needs.release.result == 'success' || needs.plan.outputs.components == '')
         # Doesn't need the cluster, so the write token stays off the deploy runner
-        runs-on: self-hosted
+        runs-on: ubuntu-24.04
         timeout-minutes: 5
         permissions:
             contents: write

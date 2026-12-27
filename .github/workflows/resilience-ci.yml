@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   resilience-plan:
-    runs-on: self-hosted
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout
