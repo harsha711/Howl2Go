@@ -86,23 +86,17 @@ const userSchema = new mongoose.Schema(
 userSchema.index({ email: 1 });
 
 // Pre-save hook to hash password
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   // Only hash the password if it has been modified (or is new)
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password')) return;
 
-  try {
-    // Generate salt and hash password
-    const salt = await bcrypt.genSalt(12);
-    this.password = await bcrypt.hash(this.password, salt);
+  // Generate salt and hash password. A rejection here stops the save.
+  const salt = await bcrypt.genSalt(12);
+  this.password = await bcrypt.hash(this.password, salt);
 
-    // If password was changed (not on initial creation), update passwordChangedAt
-    if (!this.isNew) {
-      this.passwordChangedAt = Date.now() - 1000; // Subtract 1 second to ensure token is created after password change
-    }
-
-    next();
-  } catch (error) {
-    next(error);
+  // If password was changed (not on initial creation), update passwordChangedAt
+  if (!this.isNew) {
+    this.passwordChangedAt = Date.now() - 1000; // Subtract 1 second to ensure token is created after password change
   }
 });
 

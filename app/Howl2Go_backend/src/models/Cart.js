@@ -65,10 +65,9 @@ const cartSchema = new mongoose.Schema({
 });
 
 // Calculate totals before saving
-cartSchema.pre('save', function(next) {
+cartSchema.pre('save', function() {
   this.totalItems = this.items.reduce((sum, item) => sum + item.quantity, 0);
   this.totalPrice = this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  next();
 });
 
 // Total calories across all items, derived so it is always in sync
